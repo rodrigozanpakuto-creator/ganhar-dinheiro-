@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar de Ofertas – Como Saí da Pobreza Revendendo Produtos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --green-deeper: #14532d;
+    --yellow: #facc15;
+    --yellow-dark: #ca8a04;
+    --red: #ef4444;
+    --bg: #0a0f0a;
+    --bg2: #111811;
+    --bg3: #182018;
+    --text: #f0fdf4;
+    --muted: #86efac;
+    --border: rgba(34,197,94,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: radial-gradient(ellipse at top, #0d2b0d 0%, var(--bg) 70%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .badge-topo {
+    display: inline-block;
+    background: rgba(34,197,94,0.15);
+    border: 1px solid var(--border);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(48px, 10vw, 100px);
+    line-height: 0.95;
+    color: var(--text);
+    max-width: 900px;
+    margin-bottom: 16px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .hero-headline span {
+    color: var(--green);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+
+/* CTA Button */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 18px 44px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(34,197,94,0.5);
+    animation: pulse 2s 1s infinite, fadeUp 0.7s 0.4s ease both;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-cta:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 40px rgba(34,197,94,0.4);
+    animation: none;
+  }
+
+  .btn-cta svg { width: 28px; height: 28px; fill: #fff; flex-shrink: 0; }
+
+  .hint-text {
+    font-size: 13px;
+    color: rgba(134,239,172,0.6);
+    margin-top: 14px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  /* STORY SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .section-title em { color: var(--green); font-style: normal; }
+
+  /* Story card */
+  .story-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .story-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+  }
+
+  .story-card .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .story-card .label.antes { color: var(--red); }
+  .story-card .label.depois { color: var(--green); }
+
+  .story-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(240,253,244,0.75);
+  }
+
+  .divider-arrow {
+    text-align: center;
+    font-size: 48px;
+    color: var(--green);
+    margin: -20px 0;
+    display: none;
+  }
+
+  /* MATH SECTION */
+  .math-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .math-box .pretitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 32px;
+  }
+
+  .math-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .math-item {
+    text-align: center;
+  }
+
+  .math-item .val {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(48px, 10vw, 88px);
+    line-height: 1;
+  }
+
+  .math-item .val.buy { color: var(--red); }
+  .math-item .val.sell { color: var(--green); }
+
+  .math-item .desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .math-op {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 56px;
+    color: rgba(134,239,172,0.4);
+    line-height: 1;
+  }
+
+  .math-result {
+    background: rgba(34,197,94,0.1);
+    border: 1px solid var(--green-dark);
+    border-radius: 14px;
+    padding: 20px 32px;
+    display: inline-block;
+    margin-top: 16px;
+  }
+
+  .math-result .top {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .math-result .big {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    color: var(--yellow);
+    line-height: 1;
+  }
+
+  /* STEPS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .step-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 56px;
+    color: rgba(34,197,94,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 16px;
+    right: 20px;
+  }
+
+  .step-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PROOF NUMBERS */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 48px 0;
+  }
+
+  .proof-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  .proof-card .num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 56px;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .proof-card .label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: linear-gradient(135deg, var(--bg3), rgba(34,197,94,0.08));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 48px 0;
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Bebas Neue', cursive;
+    font-size: 200px;
+    color: rgba(34,197,94,0.08);
+    position: absolute;
+    top: -30px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .testimonial p {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--text);
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .testimonial .author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .author-name { font-weight: 700; font-size: 16px; }
+  .author-role { font-size: 13px; color: var(--muted); }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(250,204,21,0.08);
+    border: 1px solid rgba(250,204,21,0.3);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+
+  .warning-box h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    color: var(--yellow);
+    margin-bottom: 10px;
+  }
+
+  .warning-box p {
+    font-size: 15px;
+    color: rgba(240,253,244,0.75);
+    line-height: 1.7;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: radial-gradient(ellipse at center, #0d2b0d 0%, var(--bg) 80%);
+    padding: 100px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .final-cta .big-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(40px, 8vw, 90px);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .final-cta .big-text span { color: var(--green); display: block; }
+
+  .final-cta p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .btn-cta-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    padding: 22px 52px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 80px rgba(34,197,94,0.3);
+  }
+
+  .btn-cta-lg:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 60px rgba(34,197,94,0.5);
+  }
+
+  .btn-cta-lg svg { width: 32px; height: 32px; fill: #fff; }
+
+  .footer-note {
+    font-size: 13px;
+    color: rgba(134,239,172,0.45);
+    margin-top: 20px;
+  }
+
+  /* SEPARATOR */
+  .sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+    50%       { box-shadow: 0 0 0 16px rgba(34,197,94,0); }
+  }
+
+  /* STICKY CTA bar */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10,15,10,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 100;
+  }
+
+  .sticky-bar span {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    display: none;
+  }
+
+  @media (min-width: 500px) { .sticky-bar span { display: block; } }
+
+  .btn-sticky {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-sticky:hover { transform: scale(1.03); }
+  .btn-sticky svg { width: 22px; height: 22px; fill: #fff; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge-topo">🔥 História Real · Resultado Real</div>
+
+  <h1 class="hero-headline">
+    Como Saí da Pobreza<br>
+    <span>Revendendo Produtos</span>
+  </h1>
+
+  <p class="hero-sub">
+    Eu era mãe sozinha, sem dinheiro, sem emprego fixo.<br>
+    Até que entrei num grupo que mudou tudo.
+  </p>
+
+<a href="https://chat.whatsapp.com/IZxY6U518ZzIINC5d5Izhv" target="_blank" class="btn-cta">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Entrar no Grupo Agora — É Grátis
+  </a>
+  <p class="hint-text">✅ Acesso imediato via WhatsApp · Sem taxa</p>
+</section>
+
+<hr class="sep">
+
+<!-- STORY -->
+<section class="section">
+  <p class="section-label">Minha história</p>
+  <h2 class="section-title">De não ter o que comer<br><em>a ganhar mais de R$ 3.000/mês</em></h2>
+
+  <div class="story-card">
+    <div>
+      <div class="label antes">Antes</div>
+      <p>Morava numa casa de taipa, sem renda fixa. Meus filhos dormiam com fome às vezes. Não tinha crédito, não tinha dinheiro nem pra uma cesta básica. Sentia vergonha de pedir ajuda.</p>
+    </div>
+    <div>
+      <div class="label depois">Depois</div>
+      <p>Hoje tenho minha própria renda, pago minhas contas, comprei meu fogão novo e consigo dar uma vida digna pros meus filhos — tudo graças a produtos que compro e revendo na minha cidade.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <h3>⚡ O Segredo? Comprar barato e vender com lucro.</h3>
+    <p>
+      Não precisei investir muito. Comecei com pouco mais de <strong>R$ 47</strong> num único produto — e vendi por <strong>R$ 80, R$ 90, até R$ 110</strong>. Repeti isso várias vezes no mês e o dinheiro foi crescendo rápido.
+    </p>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- MATH -->
+<section class="section">
+  <p class="section-label">Os números não mentem</p>
+  <h2 class="section-title">Veja o lucro<br><em>em cada produto</em></h2>
+
+  <div class="math-box">
+    <p class="pretitle">📦 Exemplo Real de Uma Revenda</p>
+    <div class="math-numbers">
+      <div class="math-item">
+        <div class="val buy">R$47</div>
+        <div class="desc">Você compra</div>
+      </div>
+      <div class="math-op">→</div>
+      <div class="math-item">
+        <div class="val sell">R$80+</div>
+        <div class="desc">Você vende</div>
+      </div>
+    </div>
+    <div class="math-result">
+      <div class="top">Lucro por produto</div>
+      <div class="big">+R$33 a R$63</div>
+    </div>
+  </div>
+
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="num">+70%</div>
+      <div class="label">de lucro por venda</div>
+    </div>
+    <div class="proof-card">
+      <div class="num">R$3K+</div>
+      <div class="label">possível por mês</div>
+    </div>
+    <div class="proof-card">
+      <div class="num">0</div>
+      <div class="label">taxa pra entrar no grupo</div>
+    </div>
+    <div class="proof-card">
+      <div class="num">100%</div>
+      <div class="label">online e do celular</div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <p class="section-label">Como funciona</p>
+  <h2 class="section-title">3 passos simples<br><em>pra começar hoje</em></h2>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-icon">📲</div>
+      <div class="step-title">Entre no Grupo</div>
+      <div class="step-desc">Acesse o grupo gratuito pelo WhatsApp e comece a ver as ofertas do dia em tempo real.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-icon">🛒</div>
+      <div class="step-title">Compre os Produtos</div>
+      <div class="step-desc">Escolha produtos com alto potencial de lucro. Você compra online e recebe em casa ou retira.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-icon">💰</div>
+      <div class="step-title">Revenda na Cidade</div>
+      <div class="step-desc">Venda no bairro, no zap, nas redes sociais. O lucro vai direto pro seu bolso.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- TESTIMONIAL -->
+<section class="section">
+  <p class="section-label">Quem já está dentro</p>
+  <h2 class="section-title">Eles mudaram de vida.<br><em>Você pode ser o próximo.</em></h2>
+
+  <div class="testimonial">
+    <p>Não tinha acreditado que era possível. Mas em menos de 30 dias já tinha recuperado tudo que gastei e ainda tinha sobrado. Hoje é minha renda principal e sustenta minha família com dignidade.</p>
+    <div class="author">
+      <div class="author-avatar">MC</div>
+      <div>
+        <div class="author-name">Maria C.</div>
+        <div class="author-role">Mãe de 3 filhos · Revendedora há 8 meses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <p>Comecei com R$ 50 só pra testar. Comprei um produto, vendi em dois dias no bairro e lucrei R$ 40. Aí comprei dois, depois quatro... hoje revendo todo mês e já paguei minhas dívidas todas.</p>
+    <div class="author">
+      <div class="author-avatar">JS</div>
+      <div>
+        <div class="author-name">João S.</div>
+        <div class="author-role">Desempregado que virou autônomo · 5 meses no grupo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <p>Minha maior dúvida era: "mas quem vai comprar aqui na minha cidade pequena?" Descobri que todo mundo quer produto barato. Vendo pelo zap, na feira, pra vizinhos. Em 3 meses já tirei mais de R$ 2.800.</p>
+    <div class="author">
+      <div class="author-avatar">AR</div>
+      <div>
+        <div class="author-name">Ana R.</div>
+        <div class="author-role">Moradora do interior · Revendedora há 3 meses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <p>Eu sou aposentado e a aposentadoria não tava dando. Entrei no grupo sem muita esperança. Hoje complemento minha renda em mais de R$ 1.500 por mês só revendendo no condomínio e pra família.</p>
+    <div class="author">
+      <div class="author-avatar">RB</div>
+      <div>
+        <div class="author-name">Roberto B.</div>
+        <div class="author-role">Aposentado · Revendedor há 6 meses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <p>Sou estudante e precisava de uma grana extra pra pagar a faculdade. O grupo me deu isso. Trabalho no meu horário, sem chefe, e já pago minhas contas sozinha há 4 meses. Melhor decisão que tomei.</p>
+    <div class="author">
+      <div class="author-avatar">TL</div>
+      <div>
+        <div class="author-name">Tainara L.</div>
+        <div class="author-role">Universitária · Revendedora há 4 meses</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<hr class="sep">
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="big-text">
+    Você também pode.<br>
+    <span>Começa hoje.</span>
+  </div>
+  <p>O grupo é gratuito. As ofertas chegam todo dia. Você decide o quanto quer ganhar.</p>
+
+  <a href="https://chat.whatsapp.com/IZxY6U518ZzIINC5d5Izhv" target="_blank" class="btn-cta-lg">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Quero Entrar no Grupo Grátis
+  </a>
+
+  <p class="footer-note">🔒 Link seguro · Acesso via WhatsApp · Sem compromisso</p>
+</section>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <span>🔥 Vagas limitadas no grupo!</span>
+  <a href="https://chat.whatsapp.com/IZxY6U518ZzIINC5d5Izhv" target="_blank" class="btn-sticky">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Entrar Agora
+  </a>
+</div>
+
+</body>
+</html>
